@@ -59,6 +59,7 @@ async def lifespan(app: FastAPI):
     VcChecker.load_data()
 
     context = {'engine': engine, 'settings': settings}
+   
     # Store the context so it is available in unit tests.
     app.context = context
 

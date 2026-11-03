@@ -316,6 +316,10 @@ def make_search_request(env: EnvSettings, params: dict) -> dict:
         raise IndiciaError("Indicia API connection error. Unable to "
                            "look up species information from Indicia.")
     else:
+        print("URL:", r.url, flush=True)
+        print("Status:", r.status_code, flush=True)
+        print("Content-Type:", r.headers.get("Content-Type"), flush=True)
+        print("Body:", repr(r.text[:500]), flush=True)          
         if r.status_code == requests.codes.ok:
             return r.json()
         else:

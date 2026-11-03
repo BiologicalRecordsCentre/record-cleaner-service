@@ -5,7 +5,7 @@ from app.utility.sref import Sref
 
 
 class Validate(BaseModel):
-    id: int = Field(ge=1)
+    id: str = Field(min_length=1)
     name:  Optional[str] = None
     tvk: Optional[str] = None
     date: str
