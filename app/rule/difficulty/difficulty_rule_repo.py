@@ -103,9 +103,24 @@ class DifficultyRuleRepo(RuleRepoBase):
         # Read the id difficulty file into a dataframe.
         difficulties = pd.read_csv(
             f'{dir}/{file}',
-            usecols=['organism_key', 'taxon', 'stage', 'code'],
-            dtype={'organism_key': str, 'taxon': str, 'code': 'Int64'}
+            usecols=lambda col: col in [
+                'organism_key', 'taxon', 'stage', 'code'
+            ],
+            dtype={
+                'organism_key': str,
+                'taxon': str,
+                'stage': str,
+                'code': 'Int64'
+            }
         )
+
+        # Older difficulty files do not contain a stage column.
+        # Default these rules to mature.
+        if 'stage' not in difficulties.columns:
+            difficulties['stage'] = 'mature'
+
+        # Treat blank stage values as mature.
+        difficulties['stage'] = difficulties['stage'].fillna('mature')
 
         # Get the difficulty codes for this org_group
         code_repo = DifficultyCodeRepo(self.db, self.env)
