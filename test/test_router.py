@@ -12,7 +12,7 @@ def test_read_root(client: TestClient):
     assert response.status_code == status.HTTP_200_OK
     result = response.json()
     assert result['title'] == "Record Cleaner Service"
-    assert result['version'] == "3.1.0"
+    assert result['version'] == "3.1.1"
     assert result['summary'] == "Service for checking species records against the record cleaner rules."
     assert result['contact'] == "brc@ceh.ac.uk"
     assert result['docs_url'] == "https://biologicalrecordscentre.github.io/record-cleaner-service/"
